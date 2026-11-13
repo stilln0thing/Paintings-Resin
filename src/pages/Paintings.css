@@ -1,0 +1,340 @@
+/* ==========================================
+   PAINTINGS PAGE + SHARED PAGE HEADER
+   ========================================== */
+
+/* ---- Shared Page Header ---- */
+.page-header {
+  position: relative;
+  height: 55vh;
+  min-height: 400px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+.page-header__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.05);
+  transition: transform 1.2s var(--ease-smooth);
+}
+
+.page-header:hover .page-header__bg {
+  transform: scale(1.0);
+}
+
+.page-header__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 13, 0.75) 0%,
+    rgba(26, 74, 107, 0.45) 50%,
+    rgba(13, 13, 13, 0.3) 100%
+  );
+}
+
+.page-header__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 3.5rem;
+}
+
+.page-header__sub {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.05rem;
+  max-width: 540px;
+  line-height: 1.65;
+  margin-top: 0.5rem;
+}
+
+/* ---- Gallery Section ---- */
+.gallery-section {
+  background: var(--alabaster);
+}
+
+.gallery-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.gallery-intro__text {
+  font-size: 0.9rem;
+}
+
+.gallery-count {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ---- Masonry Grid ---- */
+.masonry-grid {
+  columns: 3 280px;
+  column-gap: 1.25rem;
+}
+
+/* ---- Painting Card ---- */
+.painting-card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  break-inside: avoid;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--trans-med), transform var(--trans-med);
+}
+
+.painting-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+.painting-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Aspect ratios for interest */
+.painting-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.painting-card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.65s var(--ease-smooth);
+}
+
+.painting-card:hover .painting-card__img {
+  transform: scale(1.07);
+}
+
+/* Hover Overlay */
+.painting-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(26, 74, 107, 0.90) 0%,
+    rgba(26, 74, 107, 0.4) 50%,
+    transparent 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--trans-med);
+}
+
+.painting-card:hover .painting-card__overlay {
+  opacity: 1;
+}
+
+.painting-card__overlay-inner {
+  transform: translateY(12px);
+  transition: transform var(--trans-med);
+}
+
+.painting-card:hover .painting-card__overlay-inner {
+  transform: translateY(0);
+}
+
+.painting-card__view-icon {
+  font-size: 2rem;
+  color: var(--gold-light);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.painting-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.painting-card__dims {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.05em;
+}
+
+/* ---- Lightbox ---- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: lightboxIn 0.35s var(--ease-out) forwards;
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox__panel {
+  background: var(--cream);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-modal);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  position: relative;
+  animation: lightboxSlide 0.4s var(--ease-spring) forwards;
+}
+
+@keyframes lightboxSlide {
+  from { opacity: 0; transform: scale(0.90) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(45, 45, 45, 0.6);
+  color: var(--white);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+}
+
+.lightbox__close:hover {
+  background: var(--gold);
+  transform: scale(1.1);
+}
+
+.lightbox__img-wrap {
+  overflow: hidden;
+  border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+}
+
+.lightbox__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.lightbox__img-wrap:hover .lightbox__img {
+  transform: scale(1.03);
+}
+
+.lightbox__info {
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lightbox__title {
+  color: var(--ocean);
+  margin: 0.5rem 0;
+}
+
+.lightbox__meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.lightbox__meta dt {
+  font-weight: 600;
+  color: var(--charcoal);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lightbox__meta dd {
+  color: var(--charcoal-soft);
+}
+
+.lightbox__avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #2E7D32;
+  font-weight: 500;
+}
+
+.lightbox__avail::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4CAF50;
+}
+
+.lightbox__cta {
+  gap: 0.6rem;
+}
+
+/* Paintings CTA */
+.paintings-cta {
+  background: linear-gradient(135deg, var(--gold-pale), var(--cream));
+  border-top: 1px solid var(--gold-pale);
+}
+
+.paintings-cta__inner {
+  text-align: center;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .lightbox__panel {
+    grid-template-columns: 1fr;
+    max-height: 95vh;
+  }
+  .lightbox__img-wrap {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 50vh;
+  }
+  .masonry-grid {
+    columns: 2 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .masonry-grid {
+    columns: 1;
+  }
+  .lightbox__info {
+    padding: 1.5rem;
+  }
+}

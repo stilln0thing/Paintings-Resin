@@ -1,0 +1,13 @@
+.whatsapp-float__label {
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-float {
+    padding: 0.75rem;
+    border-radius: 50%;
+  }
+  .whatsapp-float__label {
+    display: none;
+  }
+}

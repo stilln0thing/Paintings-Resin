@@ -1,0 +1,322 @@
+/* ==========================================
+   RESIN WORK PAGE STYLES
+   ========================================== */
+
+/* Header overlay variant */
+.resin-page-header__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 13, 0.80) 0%,
+    rgba(26, 74, 107, 0.50) 50%,
+    rgba(13, 13, 13, 0.25) 100%
+  ) !important;
+}
+
+/* ---- Gallery Header ---- */
+.resin-gallery {
+  background: var(--alabaster);
+}
+
+.resin-gallery__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--cream-dark);
+  flex-wrap: wrap;
+}
+
+/* ---- Filter Chips ---- */
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream);
+  color: var(--charcoal-soft);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+  white-space: nowrap;
+}
+
+.filter-chip:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-pale);
+}
+
+.filter-chip--active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(201, 168, 76, 0.35);
+}
+
+/* ---- Resin Grid ---- */
+.resin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.resin-grid--empty {
+  display: block;
+}
+
+.resin-empty {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--charcoal-soft);
+  font-size: 1.1rem;
+}
+
+.resin-empty__icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* ---- Resin Card ---- */
+.resin-card {
+  background: var(--cream);
+  border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--trans-med);
+  box-shadow: var(--shadow-card);
+}
+
+.resin-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-6px);
+}
+
+.resin-card__img-wrap {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.resin-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-smooth);
+}
+
+.resin-card:hover .resin-card__img {
+  transform: scale(1.09);
+}
+
+/* Glow effect */
+.resin-card__glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 80%,
+    rgba(201, 168, 76, 0.30) 0%,
+    rgba(26, 74, 107, 0.20) 50%,
+    transparent 75%
+  );
+  transition: opacity var(--trans-med);
+  pointer-events: none;
+}
+
+.resin-card:hover .resin-card__glow {
+  opacity: 1;
+}
+
+/* Hover panel */
+.resin-card__hover-panel {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(26, 74, 107, 0.92) 0%,
+    rgba(26, 74, 107, 0.60) 55%,
+    transparent 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: opacity var(--trans-med);
+  gap: 0.75rem;
+}
+
+.resin-card:hover .resin-card__hover-panel {
+  opacity: 1;
+}
+
+.resin-card__hover-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--white);
+  text-align: center;
+  transform: translateY(10px);
+  transition: transform var(--trans-med);
+}
+
+.resin-card:hover .resin-card__hover-title {
+  transform: translateY(0);
+}
+
+.resin-card__inquiry-btn {
+  transform: translateY(10px);
+  transition: transform var(--trans-med) 0.05s, background var(--trans-fast), box-shadow var(--trans-fast) !important;
+}
+
+.resin-card:hover .resin-card__inquiry-btn {
+  transform: translateY(0);
+}
+
+/* Card body */
+.resin-card__body {
+  padding: 1.25rem;
+}
+
+.resin-card__meta {
+  margin-bottom: 0.4rem;
+}
+
+.resin-card__cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ocean-mist);
+  background: var(--ocean-light);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.resin-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--ocean);
+  margin-bottom: 0.5rem;
+}
+
+.resin-card__desc {
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+.resin-card__link {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---- Hampers Highlight ---- */
+.hampers-highlight {
+  background: var(--cream);
+  border-top: 1px solid var(--cream-dark);
+}
+
+.hampers-highlight__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hampers-highlight__img-wrap {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hampers-highlight__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 400px;
+  transition: transform 0.8s var(--ease-smooth);
+}
+
+.hampers-highlight__img-wrap:hover .hampers-highlight__img {
+  transform: scale(1.05);
+}
+
+.hampers-highlight__img-badge {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  background: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--gold-pale);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ocean);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hampers-highlight__perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.hampers-highlight__perks li {
+  font-size: 0.9rem;
+  color: var(--charcoal-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .hampers-highlight__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .resin-gallery__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .resin-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .resin-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-chips {
+    gap: 0.4rem;
+  }
+  .filter-chip {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+  }
+}

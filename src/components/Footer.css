@@ -1,0 +1,211 @@
+/* ---- Footer ---- */
+.footer {
+  background: var(--ocean);
+  color: var(--white);
+}
+
+/* Newsletter */
+.footer__newsletter {
+  background: linear-gradient(135deg, var(--ocean-mist) 0%, var(--ocean) 100%);
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  padding: 3rem 0;
+}
+
+.footer__newsletter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer__newsletter-text h2 {
+  color: var(--white);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.footer__newsletter-text .section-label {
+  color: var(--gold-light);
+}
+
+.footer__newsletter-text .section-label::before {
+  background: var(--gold-light);
+}
+
+.footer__newsletter-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.footer__newsletter-input {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  min-width: 240px;
+  outline: none;
+  transition: border-color var(--trans-fast), background var(--trans-fast);
+}
+
+.footer__newsletter-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__newsletter-input:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Main */
+.footer__main {
+  padding: 4rem 0 0;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Brand */
+.footer__logo {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.footer__logo em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.footer__logo-mark {
+  font-size: 0.9rem;
+  color: var(--gold);
+  animation: sparkle 2.5s ease-in-out infinite;
+}
+
+.footer__tagline {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+  max-width: 320px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.04em;
+  transition: color var(--trans-fast), transform var(--trans-fast);
+  text-decoration: none;
+}
+
+.footer__social-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer__social-link:hover {
+  color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.footer__social-link--wa:hover {
+  color: #25D366;
+}
+
+/* Columns */
+.footer__col-title {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer__links a,
+.footer__links .footer__info {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color var(--trans-fast);
+  text-decoration: none;
+}
+
+.footer__links a:hover {
+  color: var(--gold-light);
+}
+
+/* Bottom */
+.footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__newsletter-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer__newsletter-form {
+    width: 100%;
+  }
+  .footer__newsletter-input {
+    min-width: 0;
+    width: 100%;
+  }
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
