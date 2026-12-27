@@ -218,6 +218,30 @@
   line-height: 1.55;
 }
 
+.resin-card__purchase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.resin-card__price {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ocean);
+}
+
+.resin-card__availability {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #2E7D32;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+}
+
 .resin-card__link {
   width: 100%;
   justify-content: center;

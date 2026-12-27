@@ -62,6 +62,10 @@ function ResinCard({ product }) {
         </div>
         <h3 className="resin-card__title">{product.title}</h3>
         <p className="resin-card__desc text-small text-soft">{product.description}</p>
+        <div className="resin-card__purchase">
+          <span className="resin-card__price">{product.price}</span>
+          <span className="resin-card__availability">{product.availability}</span>
+        </div>
         <a
           href={`${WA_BASE}${waMsg}`}
           target="_blank"

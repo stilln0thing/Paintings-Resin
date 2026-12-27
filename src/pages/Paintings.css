@@ -172,6 +172,13 @@
   letter-spacing: 0.05em;
 }
 
+.painting-card__details {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--gold-light);
+  letter-spacing: 0.04em;
+}
+
 /* ---- Lightbox ---- */
 .lightbox {
   position: fixed;
@@ -299,6 +306,13 @@
   height: 8px;
   border-radius: 50%;
   background: #4CAF50;
+}
+
+.lightbox__price {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ocean);
 }
 
 .lightbox__cta {

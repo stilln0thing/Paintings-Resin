@@ -38,14 +38,14 @@ function Lightbox({ painting, onClose }) {
           <h2 className="text-h2 lightbox__title">{painting.title}</h2>
           <div className="divider" />
           <dl className="lightbox__meta">
-            <dt>Medium</dt>
-            <dd>{painting.medium}</dd>
             <dt>Dimensions</dt>
             <dd>{painting.dimensions}</dd>
             <dt>Availability</dt>
             <dd>
-              <span className="lightbox__avail">Available for Inquiry</span>
+              <span className="lightbox__avail">{painting.availability}</span>
             </dd>
+            <dt>Price</dt>
+            <dd className="lightbox__price">{painting.price}</dd>
           </dl>
           <a
             href={`${WA_BASE}${waMsg}`}
@@ -67,7 +67,7 @@ function Lightbox({ painting, onClose }) {
 function PaintingCard({ painting, onClick }) {
   return (
     <article
-      className={`painting-card fade-in-up painting-card--${painting.aspectRatio}`}
+      className="painting-card fade-in-up"
       onClick={() => onClick(painting)}
       role="button"
       tabIndex={0}
@@ -86,6 +86,9 @@ function PaintingCard({ painting, onClick }) {
             <span className="painting-card__view-icon">⊕</span>
             <h3 className="painting-card__title">{painting.title}</h3>
             <p className="painting-card__dims">{painting.dimensions}</p>
+            <p className="painting-card__details">
+              {painting.price} · {painting.availability}
+            </p>
           </div>
         </div>
       </div>
